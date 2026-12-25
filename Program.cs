@@ -69,5 +69,11 @@ internal class Program
         }
     }
     #endregion
+    #region Requirement 5
+    // 5 ProcessPayment. A function that takes any payment method and an amount, then charges it -
+    // without knowing which type it holds. Adding a new payment type later must not change this
+    // function.
+    public static bool ProcessPayment(PaymentMethodCharge method, decimal amount) => method.Charge(amount);
+    #endregion
 
 }
