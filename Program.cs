@@ -80,7 +80,26 @@ internal class Program
     public static bool ProcessPayment(PaymentMethodCharge method, decimal amount) => method.Charge(amount);
     #endregion
 
+    #region Requirement 6
+    // 6 Test it. A CreditCard with balance 500 and limit 300, charged 700. Then a DebitCard with
+    // balance 500, charged 700. Print success or failure and the remaining balance for each.
     static void Main(string[] args)
     {
+        var creditCard = new CreditCard(500m, 300m);
+        var debitCard = new DebitCard(500m);
+
+        Report("CreditCard", creditCard.Balance, creditCard.Limit, ProcessPayment(creditCard, 700m), creditCard.Balance);
+        Report("DebitCard", debitCard.Balance, null, ProcessPayment(debitCard, 700m), debitCard.Balance);
     }
+
+    static void Report(string name, decimal openingBalance, decimal? limit, bool succeeded, decimal remaining)
+    {
+        var limitText = limit is null ? "no credit limit" : $"limit {limit:N2}";
+        Console.WriteLine($"{name} ({limitText}) - balance {openingBalance:N2}, charged 700.00");
+        Console.WriteLine($"  result: {(succeeded ? "success" : "failure")}");
+        Console.WriteLine($"  remaining balance: {remaining:N2}");
+        Console.WriteLine();
+    }
+    #endregion
+
 }
