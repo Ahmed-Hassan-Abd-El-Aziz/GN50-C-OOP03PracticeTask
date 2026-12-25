@@ -1,5 +1,13 @@
 # GN50-C#OOP03PracticeTask
 
+## Source
+
+OOP Session 03 practice task
+
+## What this assignment covers
+
+The base PaymentMethod holds a Balance that outside code can read but not set, a virtual Charge returns false when the money is not enough, DebitCard uses the default behaviour untouched, CreditCard overrides Charge to allow a negative balance down to its limit, and ProcessPayment charges any payment method without knowing its type.
+
 **The answers are on the `Assignment` branch.** `main` holds the project scaffolding only;
 the pull request from `Assignment` into `Dev` is where the review happens.
 
