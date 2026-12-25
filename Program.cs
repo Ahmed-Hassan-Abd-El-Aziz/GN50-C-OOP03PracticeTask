@@ -39,6 +39,17 @@ internal class Program
     }
     #endregion
 
+    #region Requirement 3
+    // 3 Debit Card. Behaves exactly like the default - the balance can never go below 0. Think about
+    // whether it needs an override at all.
+    // It does not: the inherited Charge already refuses anything the balance cannot cover, so
+    // DebitCard adds nothing but its own constructor.
+    public class DebitCard : PaymentMethodCharge
+    {
+        public DebitCard(decimal balance) : base(balance) { }
+    }
+    #endregion
+
     static void Main(string[] args)
     {
     }
