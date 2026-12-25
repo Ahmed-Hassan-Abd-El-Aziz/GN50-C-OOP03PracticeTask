@@ -20,5 +20,22 @@ internal class Program
         public decimal Balance { get; protected set; }
     }
     #endregion
+    #region Requirement 2
+    // 2 The default behaviour. Every payment method has bool Charge(amount). By default it deducts
+    // the amount and returns false if there is not enough money - leaving the balance untouched.
+    // Mark it so derived types can replace it.
+    public abstract class PaymentMethodCharge : PaymentMethod
+    {
+        protected PaymentMethodCharge(decimal balance) : base(balance) { }
+
+        public virtual bool Charge(decimal amount)
+        {
+            if (amount <= 0) throw new ArgumentException("Charge amount must be greater than zero.");
+            if (Balance < amount) return false;
+            Balance -= amount;
+            return true;
+        }
+    }
+    #endregion
 
 }
