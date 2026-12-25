@@ -50,6 +50,29 @@ internal class Program
     }
     #endregion
 
+    #region Requirement 4
+    // 4 Credit Card. Has a credit limit, so the balance may go negative - but never past -limit. With
+    // a limit of 300, a balance of -300 is allowed; -301 is not.
+    public class CreditCard : PaymentMethodCharge
+    {
+        public CreditCard(decimal balance, decimal limit) : base(balance)
+        {
+            if (limit < 0) throw new ArgumentException("Credit limit cannot be negative.");
+            Limit = limit;
+        }
+
+        public decimal Limit { get; }
+
+        public override bool Charge(decimal amount)
+        {
+            if (amount <= 0) throw new ArgumentException("Charge amount must be greater than zero.");
+            if (Balance - amount < -Limit) return false;
+            Balance -= amount;
+            return true;
+        }
+    }
+    #endregion
+
     static void Main(string[] args)
     {
     }
